@@ -1,0 +1,656 @@
+{
+  "seed": 20261218,
+  "generated_utc": "2026-12-18T17:08:22.253045+00:00",
+  "universe_size": 122,
+  "reserve_size": 20,
+  "artifacts_used": 122,
+  "sample_versions": 366,
+  "sample_list_sha256": "09eedfe1202887103e0f5640320160acda590c102b13168cfc5cbcdc30ad46f5",
+  "sampling_log": [
+    {
+      "artifact": "org.apache.commons:commons-lang3",
+      "status": "ok",
+      "n_usable": 28
+    },
+    {
+      "artifact": "commons-io:commons-io",
+      "status": "ok",
+      "n_usable": 34
+    },
+    {
+      "artifact": "org.apache.commons:commons-codec",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-collections4",
+      "status": "ok",
+      "n_usable": 10
+    },
+    {
+      "artifact": "org.apache.commons:commons-text",
+      "status": "ok",
+      "n_usable": 17
+    },
+    {
+      "artifact": "org.apache.commons:commons-math3",
+      "status": "ok",
+      "n_usable": 10
+    },
+    {
+      "artifact": "commons-logging:commons-logging",
+      "status": "ok",
+      "n_usable": 18
+    },
+    {
+      "artifact": "commons-beanutils:commons-beanutils",
+      "status": "ok",
+      "n_usable": 21
+    },
+    {
+      "artifact": "org.apache.commons:commons-fileupload",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-validator",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-cli",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-pool2",
+      "status": "ok",
+      "n_usable": 23
+    },
+    {
+      "artifact": "org.apache.commons:commons-dbcp2",
+      "status": "ok",
+      "n_usable": 17
+    },
+    {
+      "artifact": "org.apache.commons:commons-compress",
+      "status": "ok",
+      "n_usable": 35
+    },
+    {
+      "artifact": "org.apache.commons:commons-csv",
+      "status": "ok",
+      "n_usable": 16
+    },
+    {
+      "artifact": "org.apache.commons:commons-configuration2",
+      "status": "ok",
+      "n_usable": 19
+    },
+    {
+      "artifact": "commons-lang:commons-lang",
+      "status": "ok",
+      "n_usable": 11
+    },
+    {
+      "artifact": "org.apache.commons:commons-email",
+      "status": "ok",
+      "n_usable": 9
+    },
+    {
+      "artifact": "com.google.guava:guava",
+      "status": "ok",
+      "n_usable": 135
+    },
+    {
+      "artifact": "com.google.code.gson:gson",
+      "status": "ok",
+      "n_usable": 44
+    },
+    {
+      "artifact": "com.google.protobuf:protobuf-java",
+      "status": "ok",
+      "n_usable": 150
+    },
+    {
+      "artifact": "com.google.inject:guice",
+      "status": "ok",
+      "n_usable": 15
+    },
+    {
+      "artifact": "com.google.code.findbugs:jsr305",
+      "status": "ok",
+      "n_usable": 5
+    },
+    {
+      "artifact": "com.google.j2objc:j2objc-annotations",
+      "status": "ok",
+      "n_usable": 7
+    },
+    {
+      "artifact": "org.slf4j:slf4j-api",
+      "status": "ok",
+      "n_usable": 83
+    },
+    {
+      "artifact": "org.slf4j:slf4j-simple",
+      "status": "ok",
+      "n_usable": 85
+    },
+    {
+      "artifact": "ch.qos.logback:logback-classic",
+      "status": "ok",
+      "n_usable": 162
+    },
+    {
+      "artifact": "org.apache.logging.log4j:log4j-api",
+      "status": "ok",
+      "n_usable": 62
+    },
+    {
+      "artifact": "org.apache.logging.log4j:log4j-core",
+      "status": "ok",
+      "n_usable": 62
+    },
+    {
+      "artifact": "log4j:log4j",
+      "status": "ok",
+      "n_usable": 14
+    },
+    {
+      "artifact": "junit:junit",
+      "status": "ok",
+      "n_usable": 23
+    },
+    {
+      "artifact": "org.junit.jupiter:junit-jupiter-api",
+      "status": "ok",
+      "n_usable": 90
+    },
+    {
+      "artifact": "org.junit.jupiter:junit-jupiter-engine",
+      "status": "ok",
+      "n_usable": 90
+    },
+    {
+      "artifact": "org.testng:testng",
+      "status": "ok",
+      "n_usable": 85
+    },
+    {
+      "artifact": "org.mockito:mockito-core",
+      "status": "ok",
+      "n_usable": 218
+    },
+    {
+      "artifact": "org.assertj:assertj-core",
+      "status": "ok",
+      "n_usable": 82
+    },
+    {
+      "artifact": "org.hamcrest:hamcrest",
+      "status": "ok",
+      "n_usable": 3
+    },
+    {
+      "artifact": "org.hamcrest:hamcrest-core",
+      "status": "ok",
+      "n_usable": 7
+    },
+    {
+      "artifact": "com.fasterxml.jackson.core:jackson-core",
+      "status": "ok",
+      "n_usable": 167
+    },
+    {
+      "artifact": "com.fasterxml.jackson.core:jackson-databind",
+      "status": "ok",
+      "n_usable": 209
+    },
+    {
+      "artifact": "com.fasterxml.jackson.core:jackson-annotations",
+      "status": "ok",
+      "n_usable": 147
+    },
+    {
+      "artifact": "com.fasterxml.jackson.dataformat:jackson-dataformat-xml",
+      "status": "ok",
+      "n_usable": 167
+    },
+    {
+      "artifact": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+      "status": "ok",
+      "n_usable": 161
+    },
+    {
+      "artifact": "org.springframework:spring-core",
+      "status": "ok",
+      "n_usable": 333
+    },
+    {
+      "artifact": "org.springframework:spring-beans",
+      "status": "ok",
+      "n_usable": 328
+    },
+    {
+      "artifact": "org.springframework:spring-context",
+      "status": "ok",
+      "n_usable": 334
+    },
+    {
+      "artifact": "org.springframework:spring-web",
+      "status": "ok",
+      "n_usable": 332
+    },
+    {
+      "artifact": "org.springframework:spring-webmvc",
+      "status": "ok",
+      "n_usable": 332
+    },
+    {
+      "artifact": "org.springframework:spring-jdbc",
+      "status": "ok",
+      "n_usable": 326
+    },
+    {
+      "artifact": "org.springframework:spring-test",
+      "status": "ok",
+      "n_usable": 303
+    },
+    {
+      "artifact": "org.springframework.boot:spring-boot",
+      "status": "ok",
+      "n_usable": 299
+    },
+    {
+      "artifact": "org.springframework.boot:spring-boot-autoconfigure",
+      "status": "ok",
+      "n_usable": 299
+    },
+    {
+      "artifact": "org.hibernate:hibernate-core",
+      "status": "ok",
+      "n_usable": 527
+    },
+    {
+      "artifact": "org.hibernate.validator:hibernate-validator",
+      "status": "ok",
+      "n_usable": 78
+    },
+    {
+      "artifact": "mysql:mysql-connector-java",
+      "status": "ok",
+      "n_usable": 92
+    },
+    {
+      "artifact": "com.mysql:mysql-connector-j",
+      "status": "ok",
+      "n_usable": 17
+    },
+    {
+      "artifact": "org.postgresql:postgresql",
+      "status": "ok",
+      "n_usable": 208
+    },
+    {
+      "artifact": "com.h2database:h2",
+      "status": "ok",
+      "n_usable": 142
+    },
+    {
+      "artifact": "org.xerial:sqlite-jdbc",
+      "status": "ok",
+      "n_usable": 113
+    },
+    {
+      "artifact": "com.zaxxer:HikariCP",
+      "status": "ok",
+      "n_usable": 104
+    },
+    {
+      "artifact": "org.apache.httpcomponents:httpclient",
+      "status": "ok",
+      "n_usable": 39
+    },
+    {
+      "artifact": "org.apache.httpcomponents:httpcore",
+      "status": "ok",
+      "n_usable": 34
+    },
+    {
+      "artifact": "org.apache.httpcomponents.client5:httpclient5",
+      "status": "ok",
+      "n_usable": 32
+    },
+    {
+      "artifact": "com.squareup.okhttp3:okhttp",
+      "status": "ok",
+      "n_usable": 84
+    },
+    {
+      "artifact": "com.squareup.retrofit2:retrofit",
+      "status": "ok",
+      "n_usable": 24
+    },
+    {
+      "artifact": "io.netty:netty-all",
+      "status": "ok",
+      "n_usable": 239
+    },
+    {
+      "artifact": "io.netty:netty-common",
+      "status": "ok",
+      "n_usable": 239
+    },
+    {
+      "artifact": "io.netty:netty-buffer",
+      "status": "ok",
+      "n_usable": 239
+    },
+    {
+      "artifact": "io.netty:netty-transport",
+      "status": "ok",
+      "n_usable": 239
+    },
+    {
+      "artifact": "io.projectreactor:reactor-core",
+      "status": "ok",
+      "n_usable": 205
+    },
+    {
+      "artifact": "io.reactivex.rxjava3:rxjava",
+      "status": "ok",
+      "n_usable": 27
+    },
+    {
+      "artifact": "io.reactivex.rxjava2:rxjava",
+      "status": "ok",
+      "n_usable": 50
+    },
+    {
+      "artifact": "org.apache.kafka:kafka-clients",
+      "status": "ok",
+      "n_usable": 86
+    },
+    {
+      "artifact": "org.apache.zookeeper:zookeeper",
+      "status": "ok",
+      "n_usable": 54
+    },
+    {
+      "artifact": "org.apache.curator:curator-framework",
+      "status": "ok",
+      "n_usable": 42
+    },
+    {
+      "artifact": "com.rabbitmq:amqp-client",
+      "status": "ok",
+      "n_usable": 159
+    },
+    {
+      "artifact": "org.mongodb:mongo-java-driver",
+      "status": "ok",
+      "n_usable": 80
+    },
+    {
+      "artifact": "org.mongodb:mongodb-driver-sync",
+      "status": "ok",
+      "n_usable": 109
+    },
+    {
+      "artifact": "redis.clients:jedis",
+      "status": "ok",
+      "n_usable": 115
+    },
+    {
+      "artifact": "io.lettuce:lettuce-core",
+      "status": "ok",
+      "n_usable": 104
+    },
+    {
+      "artifact": "org.apache.lucene:lucene-core",
+      "status": "ok",
+      "n_usable": 158
+    },
+    {
+      "artifact": "org.apache.solr:solr-core",
+      "status": "ok",
+      "n_usable": 128
+    },
+    {
+      "artifact": "org.apache.poi:poi",
+      "status": "ok",
+      "n_usable": 39
+    },
+    {
+      "artifact": "org.apache.poi:poi-ooxml",
+      "status": "ok",
+      "n_usable": 34
+    },
+    {
+      "artifact": "org.apache.pdfbox:pdfbox",
+      "status": "ok",
+      "n_usable": 76
+    },
+    {
+      "artifact": "com.itextpdf:itextpdf",
+      "status": "ok",
+      "n_usable": 38
+    },
+    {
+      "artifact": "org.jsoup:jsoup",
+      "status": "ok",
+      "n_usable": 57
+    },
+    {
+      "artifact": "com.opencsv:opencsv",
+      "status": "ok",
+      "n_usable": 37
+    },
+    {
+      "artifact": "org.bouncycastle:bcprov-jdk18on",
+      "status": "ok",
+      "n_usable": 22
+    },
+    {
+      "artifact": "org.bouncycastle:bcprov-jdk15on",
+      "status": "ok",
+      "n_usable": 26
+    },
+    {
+      "artifact": "io.jsonwebtoken:jjwt-api",
+      "status": "ok",
+      "n_usable": 24
+    },
+    {
+      "artifact": "com.auth0:java-jwt",
+      "status": "ok",
+      "n_usable": 62
+    },
+    {
+      "artifact": "org.mapstruct:mapstruct",
+      "status": "ok",
+      "n_usable": 25
+    },
+    {
+      "artifact": "org.projectlombok:lombok",
+      "status": "ok",
+      "n_usable": 58
+    },
+    {
+      "artifact": "org.codehaus.plexus:plexus-utils",
+      "status": "ok",
+      "n_usable": 89
+    },
+    {
+      "artifact": "com.typesafe:config",
+      "status": "ok",
+      "n_usable": 32
+    },
+    {
+      "artifact": "org.yaml:snakeyaml",
+      "status": "ok",
+      "n_usable": 38
+    },
+    {
+      "artifact": "joda-time:joda-time",
+      "status": "ok",
+      "n_usable": 70
+    },
+    {
+      "artifact": "org.threeten:threetenbp",
+      "status": "ok",
+      "n_usable": 43
+    },
+    {
+      "artifact": "org.jetbrains:annotations",
+      "status": "ok",
+      "n_usable": 24
+    },
+    {
+      "artifact": "org.jetbrains.kotlin:kotlin-stdlib",
+      "status": "ok",
+      "n_usable": 195
+    },
+    {
+      "artifact": "io.grpc:grpc-core",
+      "status": "ok",
+      "n_usable": 204
+    },
+    {
+      "artifact": "io.grpc:grpc-netty",
+      "status": "ok",
+      "n_usable": 204
+    },
+    {
+      "artifact": "io.grpc:grpc-protobuf",
+      "status": "ok",
+      "n_usable": 204
+    },
+    {
+      "artifact": "org.apache.thrift:libthrift",
+      "status": "ok",
+      "n_usable": 27
+    },
+    {
+      "artifact": "org.apache.avro:avro",
+      "status": "ok",
+      "n_usable": 37
+    },
+    {
+      "artifact": "com.amazonaws:aws-java-sdk-core",
+      "status": "ok",
+      "n_usable": 1961
+    },
+    {
+      "artifact": "com.amazonaws:aws-java-sdk-s3",
+      "status": "ok",
+      "n_usable": 1956
+    },
+    {
+      "artifact": "org.eclipse.jetty:jetty-server",
+      "status": "ok",
+      "n_usable": 367
+    },
+    {
+      "artifact": "org.eclipse.jetty:jetty-servlet",
+      "status": "ok",
+      "n_usable": 307
+    },
+    {
+      "artifact": "org.apache.tomcat.embed:tomcat-embed-core",
+      "status": "ok",
+      "n_usable": 475
+    },
+    {
+      "artifact": "org.quartz-scheduler:quartz",
+      "status": "ok",
+      "n_usable": 33
+    },
+    {
+      "artifact": "com.github.ben-manes.caffeine:caffeine",
+      "status": "ok",
+      "n_usable": 75
+    },
+    {
+      "artifact": "org.flywaydb:flyway-core",
+      "status": "ok",
+      "n_usable": 325
+    },
+    {
+      "artifact": "org.liquibase:liquibase-core",
+      "status": "ok",
+      "n_usable": 136
+    },
+    {
+      "artifact": "com.thoughtworks.xstream:xstream",
+      "status": "ok",
+      "n_usable": 41
+    },
+    {
+      "artifact": "org.dom4j:dom4j",
+      "status": "ok",
+      "n_usable": 10
+    },
+    {
+      "artifact": "org.jdom:jdom2",
+      "status": "ok",
+      "n_usable": 5
+    },
+    {
+      "artifact": "org.freemarker:freemarker",
+      "status": "ok",
+      "n_usable": 12
+    },
+    {
+      "artifact": "org.thymeleaf:thymeleaf",
+      "status": "ok",
+      "n_usable": 68
+    },
+    {
+      "artifact": "com.googlecode.libphonenumber:libphonenumber",
+      "status": "ok",
+      "n_usable": 317
+    },
+    {
+      "artifact": "org.apache.velocity:velocity-engine-core",
+      "status": "ok",
+      "n_usable": 7
+    },
+    {
+      "artifact": "org.apache.commons:commons-jxpath",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-net",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-dbutils",
+      "status": "failed",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "artifact": "org.apache.commons:commons-jexl3",
+      "status": "ok",
+      "n_usable": 14
+    },
+    {
+      "artifact": "com.google.auto.value:auto-value-annotations",
+      "status": "ok",
+      "n_usable": 24
+    },
+    {
+      "artifact": "org.ehcache:ehcache",
+      "status": "ok",
+      "n_usable": 61
+    },
+    {
+      "artifact": "org.apache.maven:maven-core",
+      "status": "ok",
+      "n_usable": 69
+    }
+  ]
+}

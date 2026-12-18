@@ -1,0 +1,7 @@
+kafka-clients 3.9.2 maven-central.storage-download.googleapis.com 200 9220052 014b4ef36884478a932641818b080c36a8f8e2e92dc771e800c9d2694f4f83d8 51.9s
+kafka-clients 3.9.2 repo.maven.apache.org 200 9220052 014b4ef36884478a932641818b080c36a8f8e2e92dc771e800c9d2694f4f83d8 4.2s
+sqlite-jdbc 3.31.1 maven-central.storage-download.googleapis.com 200 7180428 e15e75d49d2939a3c4c2146397c2d45f914f89d4abf5207465832afcfb1035e0 9.8s
+sqlite-jdbc 3.31.1 repo.maven.apache.org 200 7180428 e15e75d49d2939a3c4c2146397c2d45f914f89d4abf5207465832afcfb1035e0 6.5s
+sqlite-jdbc 3.53.1.0 maven-central.storage-download.googleapis.com 200 11967093 28aceecfcc9535645bd19fa988385703c7b89982c1506a6855f5942b4032eca6 18.7s
+sqlite-jdbc 3.53.1.0 repo.maven.apache.org 200 11967093 28aceecfcc9535645bd19fa988385703c7b89982c1506a6855f5942b4032eca6 3.4s
+RECHECK_DONE

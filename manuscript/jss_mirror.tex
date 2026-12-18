@@ -1,0 +1,346 @@
+\documentclass[review]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\graphicspath{{../figures/}}
+\emergencystretch=4em
+\sloppy
+
+\journal{Journal of Systems and Software}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Byte-Identical Artifacts, Rewritten Checksums: A Stratified Measurement of Public Maven Central Mirrors}
+
+\author[inst1]{Jiaxi Zhao}
+\ead{toniadreal11@gmail.com}
+\address[inst1]{Independent Researcher, Ningbo, China}
+\cortext[cor1]{Corresponding author. ORCID: 0000-0001-6513-7604.}
+
+\begin{abstract}
+Public mirrors of Maven Central sit on the trust path of every build that resolves dependencies through them, yet their fidelity to the official repository is rarely measured directly. We preregistered a stratified sampling study of three public mirrors (Google, Aliyun, Huawei Cloud) against Maven Central: 122 artifacts, 366 versions sampled across release-order tertiles, four file kinds per version (JAR, POM, jar.sha1, jar.md5), 4,365 comparable mirror--Central comparisons, every content difference confirmed by independent re-download. At the content layer we detected no inconsistency: JARs and POMs were byte-identical on all three mirrors (0/1,089 and 0/1,098; 95\% rule-of-three upper bounds about 0.28\%). At the checksum layer, 59 of 2,178 checksum files (2.71\%) differed byte-wise from Central, but all 59 declared values agreed with Central and no checksum mismatch occurred anywhere (0/2,898): the mirrors normalize legacy checksum-file formats (stripping ``  -'' suffixes, adding CRLF) without changing verification semantics. At the metadata layer, version-list lag was confined to a handful of newest versions, while field semantics diverged: one mirror omits the \texttt{<latest>} element for 101 of 122 artifacts, and another exposed a SNAPSHOT version in \texttt{<latest>}. Inconsistency concentrated in pre-2021 versions and was unrelated to artifact size or popularity. Mirror consistency must therefore be reported in layers: hash-only clients overstate risk, value-only clients miss systematic format rewriting, and freshness heuristics based on Last-Modified fail on mirrors outright.
+\end{abstract}
+
+\begin{keyword}
+Maven Central \sep software supply chain \sep repository mirrors \sep artifact integrity \sep checksum verification \sep empirical measurement
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Highlights}
+\begin{itemize}
+\item Stratified measurement of 3 Maven Central mirrors: 4,365 comparisons, preregistered.
+\item JAR and POM content byte-identical everywhere (0/1,089, 0/1,098; upper bound 0.28\%).
+\item 2.71\% of checksum files are byte-rewritten by mirrors, yet all declared values agree.
+\item Metadata lag is mild, but \texttt{<latest>} semantics diverge across mirrors.
+\item Mirror consistency is layered: content, checksum format, and metadata behave differently.
+\end{itemize}
+
+\section{Introduction}
+
+Every Maven or Gradle build that resolves a dependency through a public mirror trusts that mirror to serve the same bytes as the official repository. Figure~\ref{fig:topology} shows the distribution topology: Maven Central is the origin, public mirrors replicate it, and build clients consume whichever endpoint their configuration selects. If a mirror served altered artifacts, the alteration would flow silently into build outputs; if it served stale metadata, builds would resolve versions that no longer reflect the origin. The security literature has long treated package repositories and their mirrors as attack surface \cite{cappos2008alook,samuel2010survivablekey,ohm2020backstabbersknife,ladisa2023soktaxonomy}, and measurement studies have quantified threats in package ecosystems \cite{zimmermann2019smallworld,duan2021towardsmeasuring,garrett2019detectingsuspicious}. What is measured far less often is the mundane question underneath those threats: do public mirrors actually serve what the origin serves?
+
+This paper reports a preregistered, stratified measurement of three widely used public Maven Central mirrors (Google, Aliyun, and Huawei Cloud) against Maven Central itself. We sampled 366 versions of 122 artifacts across release-order tertiles, fetched four file kinds per version from each of the four sources (JAR, POM, jar.sha1, jar.md5) plus per-artifact metadata, and classified every mirror--Central pair by SHA-256 equality, with every content difference confirmed by an independent second download. The design, endpoints, and decision rules were frozen in a written protocol before measurement began, including the rule that a zero-event endpoint is reported with a rule-of-three upper bound rather than as a claim of universal consistency.
+
+The headline result is layered. Artifact content is faithful: no JAR or POM differed from Central on any mirror. Checksum files are not byte-faithful: 2.71\% were rewritten by mirrors, but the rewriting is format normalization of legacy files, and every declared checksum value still agrees with Central, so the verification chain is intact for clients that parse values and broken-looking for clients that compare file bytes. Metadata is mostly current but semantically divergent: version lists lag by at most one newest version on a few artifacts, while the \texttt{<latest>} field is systematically absent on one mirror and once exposed a SNAPSHOT on another. HTTP headers diverge everywhere: Last-Modified differed in 100\% of content-identical comparisons, so freshness heuristics built on it are meaningless through mirrors.
+
+These layers matter because different consumers check different layers. A build tool verifying a downloaded JAR against the mirror-served checksum value is safe in our sample. A monitoring script that hashes checksum files and diffs them against Central will raise false alarms on legacy artifacts. A release engineer polling mirror metadata for the newest version may wait on a lagging mirror or, worse, read a SNAPSHOT out of \texttt{<latest>}. Reporting ``mirror consistency'' as a single number hides all three failure modes; we therefore report content, checksum-format, and metadata consistency separately throughout.
+
+Our contributions are: (1) a preregistered stratified measurement protocol for repository-mirror fidelity, with frozen sampling, classification, recheck, and zero-event reporting rules; (2) a three-layer empirical account of public Maven Central mirrors over 4,365 comparisons, including byte-level forensics of checksum-file rewriting; (3) evidence that inconsistency concentrates in pre-2021 artifacts and is unrelated to size or popularity, which localizes the cause in legacy file formats rather than in mirror neglect of the long tail; and (4) a replication package with the frozen sample, all 5,856 fetch records, and analysis scripts.
+
+\section{Background and related work}
+
+Package repositories have been mined as software-engineering data sources since the earliest repository-mining work \cite{spacco2005softwarerepository}, and the Maven repository specifically has supported dataset construction \cite{raemaekers2013themaven}, dependency-graph representations \cite{benelallam2019themaven}, and studies of versioning practice and breaking changes in this journal \cite{raemaekers2017semanticversioning,decan2021whatdo,dietrich2019dependencyversioning}. Ecosystem-scale measurement now spans npm, PyPI, RubyGems, and Maven \cite{wittern2016alook,kikas2017structureand,decan2019anempirical,valiev2018ecosystemleveldeterminants}, including dependency freshness and technical lag \cite{cox2015measuringdependency,zerouali2019aformal}, update behavior \cite{bavota2015howthe,kula2018dodevelopers,mirhosseini2017canautomated}, and vulnerability exposure through dependencies \cite{decan2018onthe,pashchenko2018vulnerableopen,ponta2020detectionassessment,zerouali2022onthe}. Diversity and dynamics inside Maven Central itself have also been characterized \cite{sotovalero2019theemergence,joshi2025tracingdependency}. Our study differs from this line of work in its object: not the dependency graph or its consumers, but the byte-level fidelity of the distribution layer that serves the artifacts.
+
+The security motivation comes from a parallel literature. Cappos et al.\ showed that package-manager mirrors can be exploited to serve stale or malicious metadata and packages \cite{cappos2008alook}; survivable update systems such as TUF were designed against exactly this class of compromise \cite{samuel2010survivablekey}, and in-toto extends the guarantee chain across build steps \cite{torresarias2019intotoproviding}. Surveys of supply-chain attacks catalogue repository-level vectors \cite{ohm2020backstabbersknife,ladisa2023soktaxonomy}, and ecosystem measurements quantify malicious packages and suspicious updates \cite{zimmermann2019smallworld,garrett2019detectingsuspicious,duan2021towardsmeasuring,liang2021maliciouspackages,guo2023anempirical,ladisa2023onthe}. Multi-repository update systems add further attack surface at synchronization points \cite{moore2023artemisdefanging}, and repository architecture itself has been compared from a security standpoint \cite{stoz2026asecurity}. Mirror-specific security analysis exists for other ecosystems \cite{staat2022mirrormirror}. These works establish why mirror fidelity matters; they do not measure whether today's public Maven mirrors are in fact faithful, which is the gap this paper fills.
+
+Two further literatures frame our interpretation. First, artifact reproducibility and integrity work shows that byte-level identity is a meaningful, checkable property of distributed artifacts \cite{flittner2017tamingthe,lamb2022reproduciblebuilds,nanni2026understandingbuild}, and content-delivery research treats consistency maintenance across replicas as a first-class problem \cite{su2007scalablemaintenance,thomdapu2021dynamiccache}. Second, software bill of materials (SBOM) practice \cite{lovejoy2013advancingthe,riehle2025thesoftware,kishimoto2025adataset,odonoghue2023impactsof} and lockfile design \cite{gamage2026thedesign} both presuppose that the bytes a resolver fetches are the bytes the origin published; our content-layer result supports that presupposition for the sampled mirrors, while our checksum-format result shows where naive implementations of the presupposition break. Adjacent measurement traditions we draw on methodologically include vulnerability counting discipline \cite{huynh2010anempirical,pashchenko2018vulnerableopen}, dependency-network evolution analysis \cite{decan2019anempirical,rahkema2023analysisof,rahkema2024theimpact}, trivial-package and downgrade studies \cite{abdalkareem2017whydo,cogo2021anempirical,cogo2021anempirical2}, and recent malicious-package detection work whose threat model assumes repository compromise is possible \cite{samaana2025amachine,yan2026pypimaldeta,li2026silentdata,yan2027mvrfdetmalicious,pu2026fromnoise}. Formal treatments of dependency resolution \cite{gibb2026packagemanagers}, package-manager input-language risks \cite{ali2024weirdmachines}, CI dependency waste \cite{weeraddana2024dependencyinducedwaste}, and replication studies of ecosystem claims \cite{samaana2025opportunitiesand} complete the context: the ecosystem is heavily measured at the graph and package layers, and thinly measured at the byte-distribution layer addressed here. Vulnerability-discovery tooling \cite{gunkel2022discoveringvulnerabilities} likewise consumes repository data whose fidelity is assumed rather than verified.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig01.pdf}
+\caption{Distribution topology of Maven artifacts. Build clients resolve dependencies from Maven Central directly or through a public mirror; mirror fidelity is therefore part of the build's trust boundary. Structural diagram; no data fields.}
+\label{fig:topology}
+\end{figure}
+
+\section{Method}
+
+\subsection{Research questions and endpoints}
+
+We asked four questions. RQ1 (content consistency): are artifact files (JAR, POM) served by public mirrors byte-identical to the same coordinates on Maven Central? RQ2 (checksum consistency): are mirror-served checksum files (\texttt{.sha1}, \texttt{.md5}) identical to Central's, and do they agree with the checksum of the artifact served by the same source? RQ3 (metadata consistency): do mirror \texttt{maven-metadata.xml} version lists and \texttt{latest}/\texttt{release} fields lag Central, and how do HTTP headers differ? RQ4 (strata): is any inconsistency associated with version year, file size, or artifact popularity?
+
+The primary endpoint is the content-inconsistency rate: confirmed CONTENT\_DIFF comparisons over all comparisons in which both sources completed a download, reported with a Wilson 95\% confidence interval. The protocol froze two reporting rules in advance. If the primary numerator is zero, the conclusion is ``no content inconsistency detected within the sample'' with a rule-of-three 95\% upper bound of $3/n$; claiming that mirrors are universally consistent is prohibited. If the numerator is positive, each case is reported with coordinates and recheck evidence, without extrapolating beyond the interval. Secondary endpoints are the checksum-file difference rate, the checksum-mismatch rate, the mirror-404 rate, version-lag prevalence, and header-difference rates among content-identical comparisons. Stratum differences are descriptive unless a stratum contains at least five events.
+
+\subsection{Data sources}
+
+The origin is Maven Central at \texttt{repo.maven.apache.org/maven2}. The three mirrors, each verified reachable before the freeze, are Google (\texttt{maven-central.storage-download.googleapis.com/maven2}), Aliyun (\texttt{maven.aliyun.com/repository/public}), and Huawei Cloud (\texttt{repo.huaweicloud.com/repository/maven}). These are the mirrors most commonly configured by build tools in their respective regions; the study measures these three and does not generalize to other mirrors.
+
+\subsection{Sampling}
+
+Figure~\ref{fig:pipeline} summarizes the pipeline. The artifact universe is a frozen list of 120 coordinates plus 20 reserves, spanning Apache Commons, Spring, Jackson, Netty, Kafka, Lucene, and smaller utility libraries across two popularity tiers (high, mid). For each artifact we enumerated versions from Central metadata, removed pre-releases (SNAPSHOT, alpha, beta, rc, milestone, preview, dev), split the remaining versions into three release-order tertiles, and drew one version per tertile with fixed seed 20261218. Seven coordinates failed at metadata fetch (misspelled groupIds or 404) and were replaced in reserve order, each replacement registered; the final sample is 122 artifacts and 366 versions, frozen with a recorded SHA-256 of the sample list before any file download. Figure~\ref{fig:samplecomp} shows the sample's year-by-size composition (year strata from the Central JAR Last-Modified header: 86 versions before 2015, 141 from 2015--2020, 139 from 2021 onward; size tertiles 123/122/121), and Figure~\ref{fig:tertiles} shows the tertile balance (122 versions per tertile) and the distribution of usable-version counts per artifact.
+
+\subsection{Measurement protocol}
+
+For every sampled version and every source we fetched four files (JAR, POM, jar.sha1, jar.md5) and, per artifact and source, one \texttt{maven-metadata.xml}. Each fetch recorded HTTP status, Content-Length, ETag, Last-Modified, measured byte count, SHA-256/SHA-1/MD5 digests, UTC timestamp, final URL, and error type. Artifact bodies were hashed in streaming fashion and discarded, except that any file whose SHA-256 differed from Central was retained in duplicate for forensic recheck. Fetching was polite: concurrency at most six, a research User-Agent, one retry after five seconds, no access-control circumvention. The file-fetch window ran 2026-12-18T17:35:07Z to 17:59:49Z; Figure~\ref{fig:fetchtime} shows the per-minute fetch profile as an audit trail of the measurement window and intensity.
+
+Three Central JARs initially exceeded a 120-second per-file deadline on the Google mirror (kafka-clients 3.9.2, sqlite-jdbc 3.31.1 and 3.53.1.0); an extended-deadline recheck fetched all three and their SHA-256 digests matched Central, so they enter the denominator as identical. Central-side JAR downloads succeeded for 363 of 366 versions, satisfying the protocol's 300-version floor. The three failures (testng 5.9, hibernate-core 6.2.23.Final and 7.4.12.Final) returned 404 at Central and at every mirror; Section~\ref{sec:validity} treats them separately.
+
+\subsection{Classification}
+
+Each (version $\times$ file kind $\times$ mirror) triple is classified against Central: IDENTICAL (equal SHA-256), CONTENT\_DIFF (HTTP 200, different SHA-256, confirmed by a second independent download), NO\_BASELINE (Central itself returned 404 for the JAR, so no comparison exists), MISSING\_404 (mirror 404 where Central is 200), and HTTP\_ERROR/TIMEOUT after retry. Checksum-specific classes are CHECKSUM\_FILE\_DIFF (mirror checksum file differs from Central's, by normalized first field and by bytes) and CHECKSUM\_MISMATCH (a source's own JAR digest disagrees with that same source's declared checksum). Metadata classes per artifact and mirror are VERSION\_LAG (versions present in Central metadata but absent in the mirror's), LATEST\_DIFF, and RELEASE\_DIFF. Year strata use the Central JAR Last-Modified year; size strata are Central JAR byte tertiles; popularity tiers come from the frozen universe annotation. Stratum assignment replicates the analysis script exactly, over all 366 sampled versions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig02.pdf}
+\caption{Study pipeline. Sampling, classification, recheck, and endpoint rules were frozen in the preregistered protocol (EXPERIMENT\_CONTRACT.md) before measurement; the frozen sample (seed 20261218, SHA-256 recorded in data/sample\_manifest.json) was never altered after freezing. Data source: data/sample\_manifest.json.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig03.pdf}
+\caption{Sample composition: 366 sampled versions by year stratum (Central JAR Last-Modified) stacked by JAR size tertile. Data sources: data/summary.json fields year\_stratum\_version\_counts and size\_stratum\_version\_counts; cross-tabulation recomputed from data/file\_records.csv Central JAR rows.}
+\label{fig:samplecomp}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig04.pdf}
+\caption{Left: sampled versions per release-order tertile (122 each, by construction). Right: distribution of usable (non-pre-release) version counts per sampled artifact. Data source: data/sample\_list.csv fields tertile and n\_versions\_usable.}
+\label{fig:tertiles}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig17.pdf}
+\caption{Fetch timeline: 5,856 file fetches by minute from the first fetch (2026-12-18T17:35:07Z), concurrency at most six. The measurement window bounds every claim in this paper. Data source: data/file\_records.csv field fetched\_utc.}
+\label{fig:fetchtime}
+\end{figure}
+
+\section{Results}
+
+Table~\ref{tab:endpoints} collects the primary and secondary endpoints. In total, 4,365 comparisons completed dual-source hashing: 4,306 IDENTICAL, 59 CONTENT\_DIFF (every one recheck-confirmed), and 27 NO\_BASELINE cells belonging to the three Central-404 versions, which are excluded from all rate denominators. There were no mirror-only 404s and no unresolved HTTP errors in the final dataset.
+
+\begin{table}[t]
+\centering
+\caption{Primary and secondary endpoints (frozen analysis, data/summary.json). Zero-event endpoints carry rule-of-three 95\% upper bounds ($3/n$).}
+\label{tab:endpoints}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Endpoint & $k/n$ & Rate & 95\% interval / upper bound \\
+\midrule
+Primary: content inconsistency (all files) & 59/4,365 & 1.35\% & Wilson [1.05\%, 1.74\%] \\
+JAR content inconsistency & 0/1,089 & 0\% & upper 0.28\% \\
+POM content inconsistency & 0/1,098 & 0\% & upper 0.27\% \\
+jar.sha1 file inconsistency & 29/1,089 & 2.66\% & Wilson [1.86\%, 3.80\%] \\
+jar.md5 file inconsistency & 30/1,089 & 2.75\% & Wilson [1.94\%, 3.91\%] \\
+Checksum-file byte difference & 59/2,178 & 2.71\% & Wilson [2.11\%, 3.48\%] \\
+Declared value agrees (among byte diffs) & 59/59 & 100\% & --- \\
+Checksum mismatch (same-source) & 0/2,898 & 0\% & upper 0.10\% \\
+Mirror-only 404 (MISSING\_404) & 0/4,365 & 0\% & upper 0.07\% \\
+Google, all files & 0/1,455 & 0\% & upper 0.21\% \\
+Aliyun, all files & 36/1,455 & 2.47\% & Wilson [1.79\%, 3.41\%] \\
+Huawei Cloud, all files & 23/1,455 & 1.58\% & Wilson [1.06\%, 2.36\%] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{RQ1: artifact content is byte-identical within the sample}
+
+Figure~\ref{fig:forest} shows the primary endpoint by mirror and the two content-layer endpoints. The all-files rate is 59/4,365 = 1.35\% (Wilson 95\% CI [1.05\%, 1.74\%]), but the decomposition by file kind (Figure~\ref{fig:filekind}) is decisive: JARs contribute 0/1,089 and POMs 0/1,098, while jar.sha1 contributes 29/1,089 (2.66\%) and jar.md5 30/1,089 (2.75\%). Every one of the 59 confirmed content differences is a checksum file; no artifact body differed from Central on any mirror. Per the frozen reporting rule, the content-layer conclusion is bounded: within this sample, JAR and POM inconsistency is undetected with 95\% upper bounds of about 0.28\%, not proven absent in general. Google's mirror is byte-identical to Central on all four file kinds (0/1,455, upper bound 0.21\%); Aliyun (36/1,455) and Huawei Cloud (23/1,455) differ only in checksum files, as RQ2 details. Figure~\ref{fig:panorama} places these counts in the full classification panorama: content problems are absent, availability problems are confined to the three baseline-fail versions, and the only systematic divergence is the checksum-format layer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig05.pdf}
+\caption{Primary endpoint by mirror (all files) and content-layer endpoints by file kind. Zero-event rows show rule-of-three 95\% upper bounds. Data source: data/summary.json fields per\_mirror.*.content\_inconsistency and per\_file\_kind.}
+\label{fig:forest}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig06.pdf}
+\caption{Inconsistency rate by file kind. JAR and POM are zero-event (hatched bars show rule-of-three upper bounds); all detected inconsistency sits in the two checksum file kinds. Data source: data/summary.json field per\_file\_kind.}
+\label{fig:filekind}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig07.pdf}
+\caption{Classification panorama over 4,392 classified cells (4,365 comparable plus 27 NO\_BASELINE). CONTENT\_DIFF occurs only on Aliyun and Huawei Cloud and only in checksum files. Data source: data/summary.json fields classification\_counts and per\_mirror.*.classification\_counts.}
+\label{fig:panorama}
+\end{figure}
+
+\subsection{RQ2: checksum files are format-rewritten, never semantically wrong}
+
+Figure~\ref{fig:checksum} (left) separates the three checksum quantities that a single ``checksum consistency'' number would conflate. Byte-level, 59 of 2,178 checksum files (2.71\%, Wilson [2.11\%, 3.48\%]) differ from Central: 36 on Aliyun, 23 on Huawei Cloud, none on Google. Semantically, the declared checksum value inside every one of those 59 files agrees with Central's declared value (59/59, zero disagreements), and same-source verification never fails: recomputing SHA-1/MD5 over each source's own JAR matches that source's declared checksum in all 2,898 checks (0 mismatches, upper bound 0.10\%). The verification chain that build tools actually use, download JAR plus checksum value and compare digests, is intact on all three mirrors.
+
+Byte-level forensics on the retained duplicate copies (Figure~\ref{fig:checksum}, right; Table~\ref{tab:forensics}) identifies the mechanism. Legacy Central checksum files carry a trailing ``  -'' marker (for example logback-classic 0.2.5's jar.sha1 is 44 bytes: 40 hex digits, two spaces, a dash, a newline); Aliyun and Huawei Cloud strip the suffix, serving the bare 40-byte value. A second legacy form has no trailing newline at Central (40 bytes), to which Aliyun prepends CRLF (42 bytes). Aliyun's size differences are dominated by +2 bytes (28 of 36), Huawei Cloud's by negative differences from suffix and newline stripping. In short, two mirrors normalize legacy checksum files into a canonical bare-value form. The normalization is semantically harmless and arguably tidier, but it is invisible to value-parsing clients and alarming to byte-comparing ones: any monitor that hashes checksum files and diffs against Central will report ``tampering'' on legacy artifacts where none occurred.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig08.pdf}
+\caption{Left: checksum-file byte-difference rate, declared-value agreement among byte-differing files, and same-source checksum-mismatch rate (zero-event, hatched). Right: distribution of checksum-file size differences (mirror minus Central, bytes) over the 59 differing files, stacked by mirror. Data sources: data/summary.json fields checksum\_file\_diff, checksum\_file\_diff\_declared\_agree/disagree, checksum\_mismatch; data/file\_records.csv bytes field for CONTENT\_DIFF rows against their Central counterparts.}
+\label{fig:checksum}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Checksum-file format forensics over the 59 byte-differing files (duplicate copies retained for recheck).}
+\label{tab:forensics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llr}
+\toprule
+Pattern & Central form $\rightarrow$ mirror form & Cases \\
+\midrule
+Legacy suffix stripped & \texttt{<40 hex>  -\textbackslash n} (44 B) $\rightarrow$ \texttt{<40 hex>} (40 B) & Huawei Cloud, negative diffs \\
+CRLF added & \texttt{<40 hex>} (40 B, no newline) $\rightarrow$ \texttt{\textbackslash r\textbackslash n<40 hex>} (42 B) & Aliyun, +2 B in 28 of 36 \\
+Declared value changed & --- & 0 of 59 \\
+Same-source mismatch & --- & 0 of 2,898 checks \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{RQ3: metadata lags mildly; field semantics diverge}
+
+Version-list lag is small and recent. Google's metadata misses exactly one newest version on each of 3 of 122 artifacts (logback-classic 1.6.10, amqp-client 5.39.0, mapstruct 1.7.0.RC1); Huawei Cloud misses one on 2 artifacts (the first two of the same list); Aliyun misses none (Figure~\ref{fig:lag}). No artifact lags by more than one version on any mirror, and the missing versions are the newest releases, consistent with ordinary synchronization delay at the fetch instant rather than systematic staleness.
+
+Field semantics diverge more than version lists (Figure~\ref{fig:latest}). Aliyun's metadata omits the \texttt{<latest>} element entirely for 101 of 122 artifacts, while its \texttt{<release>} agrees with Central for 120 of 122. Huawei Cloud's \texttt{<latest>} differs on 21 artifacts, and in one case (amqp-client) contains 6.0.0-SNAPSHOT, a snapshot leaking into a field that consumers read as ``newest release''. Google differs on 3 artifacts, the same three as its version lag. A consumer that resolves ``latest'' through mirror metadata therefore gets three different behaviors depending on mirror: absent field, snapshot-contaminated field, or a field one release behind.
+
+HTTP headers diverge universally and uninformatively (Figure~\ref{fig:headers}). Among the 4,306 content-identical comparisons, Last-Modified differs from Central in 100\% of cases, ETag in 66.3\%, and Content-Length in none. Mirrors rewrite Last-Modified as a matter of implementation, so any tool using it to judge freshness or to detect change through a mirror is measuring the mirror's clock, not the artifact's history. Header divergence must not be read as content evidence in either direction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig09.pdf}
+\caption{Metadata version lag: number of Central versions missing from each mirror's metadata, per artifact (log scale). Lag never exceeds one version and affects at most 3 of 122 artifacts. Data sources: data/metadata\_records.csv versions\_json set differences against Central; data/summary.json field metadata\_lag.}
+\label{fig:lag}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig10.pdf}
+\caption{Artifacts whose metadata \texttt{<latest>} or \texttt{<release>} field differs from Central, by mirror (of 122). Aliyun's 101 latest differences are systematic field omission. Data source: data/summary.json field metadata\_lag.*.latest\_diff\_artifacts and release\_diff\_artifacts.}
+\label{fig:latest}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig11.pdf}
+\caption{HTTP header divergence among the 4,306 content-identical comparisons. Last-Modified is rewritten by every mirror in every case; Content-Length never differs. Data source: data/summary.json fields header\_diffs\_among\_identical and identical\_comparisons.}
+\label{fig:headers}
+\end{figure}
+
+\subsection{RQ4: inconsistency tracks artifact age, not size or popularity}
+
+All 59 events are checksum-format differences, so the strata analysis localizes where legacy formats survive. By year stratum (Figure~\ref{fig:year}), the all-files rate is 2.03\% before 2015 (21/1,032) and 2.13\% for 2015--2020 (36/1,692), but 0.12\% from 2021 onward (2/1,641). The release-order tertile view corroborates the gradient independently of header-derived years (Figure~\ref{fig:tertile}): old tertile 2.68\% (39/1,455), middle 0.82\% (12/1,455), new 0.55\% (8/1,455). The mechanism is visible in the forensics: the ``  -'' suffix and missing-newline forms are artifacts of older Central publishing tooling, so format rewriting can only occur where those forms exist. By contrast, size strata are flat (Figure~\ref{fig:size}: small 1.17\%, medium 1.37\%, large 1.52\%, intervals overlapping) and popularity strata are flat (Figure~\ref{fig:popularity}: high 1.38\%, mid 1.32\%). The long tail is not neglected, and large artifacts are not preferentially corrupted or rewritten; the divergence is a legacy-format phenomenon with a clear age signature. At the content layer every stratum is zero-event, so no stratum supports a tampering or corruption story.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig12.pdf}
+\caption{All-files inconsistency rate by year stratum. Every event is a checksum-file format difference (RQ2); the pre-2021 concentration matches the legacy-format mechanism. Data source: data/summary.json field strata\_year.}
+\label{fig:year}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig13.pdf}
+\caption{All-files inconsistency rate by JAR size tertile: no discernible gradient. Data source: data/summary.json field strata\_size.}
+\label{fig:size}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig14.pdf}
+\caption{All-files inconsistency rate by artifact popularity tier: high- and mid-tier artifacts are indistinguishable. Data source: data/summary.json field strata\_popularity.}
+\label{fig:popularity}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig15.pdf}
+\caption{All-files inconsistency rate by release-order tertile within artifact, corroborating the year-stratum gradient (Figure~\ref{fig:year}) without relying on header-derived years. Data source: data/summary.json field strata\_tertile.}
+\label{fig:tertile}
+\end{figure}
+
+\section{Validity and limitations}
+\label{sec:validity}
+
+Figure~\ref{fig:baseline} locates the availability gaps. Three sampled versions (testng 5.9, hibernate-core 6.2.23.Final and 7.4.12.Final) are listed in Central metadata but their JARs return 404 at Central and at every mirror. The mirrors faithfully replicate even this origin-side inconsistency between metadata and artifact existence; we classify these cells NO\_BASELINE, exclude them from denominators, and do not attribute them to mirrors. Beyond these, mirror-only 404s are zero: within the sample, mirrors never fail to serve what Central serves.
+
+Four threats bound the conclusions. First, the sampling frame is a curated universe of 122 mostly popular artifacts; long-tail groupIds and obscure artifacts are unmeasured, and the content-layer upper bounds (about 0.28\%) quantify, rather than eliminate, the residual risk outside the observed cells. Second, all measurements are a snapshot of 2026-12-18; version lag in particular is a point-in-time quantity that may self-heal within hours, and the fetch window in Figure~\ref{fig:fetchtime} is the temporal boundary of every claim. Third, year strata derive from Central's Last-Modified header, which for some artifacts may record a repository migration rather than publication; the tertile analysis (Figure~\ref{fig:tertile}) exists precisely to check the age gradient without that assumption, and it agrees. Fourth, the study measures byte fidelity, not build reproducibility, signature (\texttt{.asc}) validity, or dependency-resolution behavior; a mirror could in principle be byte-faithful yet operationally harmful in ways outside this design, and nothing here speaks to that.
+
+Two protocol notes belong on the record. The download implementation was revised mid-study for throughput (persistent connections, per-file deadline, JSONL checkpointing); sample, sources, file kinds, classification, and decision rules were unchanged, and the revision is documented in the replication package. The three Google large-JAR timeouts were closed by an extended-deadline recheck whose digests matched Central, so no comparison rests on a truncated download; incomplete downloads excluded from analysis number zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig16.pdf}
+\caption{Availability gaps by mirror and file kind. Left: NO\_BASELINE cells, where Central's own JAR is 404 (3 versions $\times$ 3 mirrors $\times$ 3 dependent file kinds). Right: raw mirror HTTP 404 responses, which are exactly the same baseline failures; mirror-only 404 (MISSING\_404) is zero. Data sources: data/file\_records.csv classification and http\_status fields; data/summary.json field baseline\_fail\_versions.}
+\label{fig:baseline}
+\end{figure}
+
+\section{Discussion}
+
+Figure~\ref{fig:verdict} summarizes the four verdicts. The practical content of this study is a reporting discipline: mirror consistency has at least three layers, they fail independently, and each layer has a different consumer. Table~\ref{tab:layers} states the layer model and its operational consequences.
+
+At the content layer, the sampled mirrors earn trust with a quantified bound. Zero JAR or POM differences in 2,187 content comparisons, with every candidate difference recheck-confirmed before counting, is strong evidence that these mirrors were not serving altered artifacts on the measurement date. The bound matters as much as the zero: a 0.28\% upper bound over this frame does not license skipping checksum verification, and our result should be read as ``verification is cheap insurance that currently never fires'', not as ``verification is unnecessary''. The threat models of \cite{cappos2008alook,ladisa2023soktaxonomy} remain live possibilities that measurement can only bound, never retire.
+
+At the checksum layer, the finding cuts the other way for a specific class of tooling. Value-parsing verifiers, including Maven's own checksum checking, are unaffected: declared values agree everywhere and same-source verification never fails. Byte-comparing monitors are systematically misled on legacy artifacts, and the age gradient (Figures~\ref{fig:year} and \ref{fig:tertile}) predicts exactly where their false alarms will concentrate. The mirrors' normalization is defensible engineering, but it is silent: nothing in the served metadata announces that checksum files were rewritten. We recommend that mirror operators either serve checksum files byte-identically or document the normalization, and that integrity monitors compare parsed values rather than file bytes, reporting format rewriting as its own signal class.
+
+At the metadata layer, the risks are semantic rather than temporal. A one-version lag on three artifacts is operational noise; a systematically absent \texttt{<latest>} on 101 artifacts and a SNAPSHOT inside \texttt{<latest>} are contract violations that downstream tooling will interpret in divergent ways. Consumers resolving ``latest'' through mirrors should prefer \texttt{<release>}, which was far more faithful (differences on at most 6 artifacts), or resolve against Central metadata. The universal Last-Modified rewriting (Figure~\ref{fig:headers}) additionally disqualifies header-based freshness checks through mirrors, a caveat that applies to any measurement study, including future replications of this one, that might be tempted to stratify by mirror-served timestamps.
+
+Finally, the baseline failures deserve emphasis because they invert the usual suspicion. The only availability gaps in 5,856 fetches originate at Central itself: metadata advertises three versions whose JARs do not exist, and every mirror reproduces the gap faithfully. Origin-side metadata--artifact inconsistency is a real, if small, phenomenon that mirror measurements must design around, as ours did with the NO\_BASELINE class; studies that attribute every 404 to the mirror will manufacture mirror faults that do not exist.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig18.pdf}
+\caption{Verdict summary for the four research questions. Each card states the frozen decision outcome and its key numbers. Data source: data/summary.json primary and secondary endpoints.}
+\label{fig:verdict}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Three-layer model of mirror consistency and operational consequences.}
+\label{tab:layers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Layer & Observed state & Who is affected & Recommended practice \\
+\midrule
+Content (JAR/POM) & 0 diffs; upper $\sim$0.28\% & all consumers & keep verifying; bound, not proof \\
+Checksum format & 2.71\% rewritten; values intact & byte-comparing monitors & compare parsed values; log rewriting \\
+Checksum semantics & 0 mismatches in 2,898 & build verifiers & current practice is sound \\
+Metadata versions & lag $\le$1 version, $\le$3 artifacts & release watchers & tolerate hours-scale lag \\
+Metadata fields & latest absent/snapshot cases & ``latest'' resolvers & prefer release or Central metadata \\
+HTTP headers & Last-Modified always rewritten & freshness heuristics & never use through mirrors \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Conclusion}
+
+Public Maven Central mirrors, measured under a preregistered stratified protocol, are faithful where it matters most and divergent where it is easiest to misread. Artifact bytes match the origin everywhere we looked, with a quantified upper bound on what we might have missed. Checksum files are quietly normalized on legacy artifacts, which breaks byte-level monitoring while leaving verification semantics intact. Metadata is current to within a version but semantically inconsistent in the fields consumers actually read. Reporting these layers separately, with zero-event bounds instead of absolutes, is the difference between a measurement and an anecdote. The frozen sample and full fetch records in our replication package support a longitudinal re-measurement to price how long metadata lag persists; we recommend that as the immediate follow-up.
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Data availability}
+The replication package (frozen sample list and manifest, all 5,856 file-fetch records, 488 metadata records, analysis and figure scripts, and the preregistered protocol) is available at \url{https://github.com/ToniAdreal/mirror-jar-consistency-replication}. Artifact bodies were not redistributed; the 59 differing checksum files were retained in duplicate during recheck and are characterized by size and pattern in Table~\ref{tab:forensics}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+AI-assisted tools were used for language editing and figure design. All numbers come from frozen experimental records. Figure layouts were drafted with an AI image generator and every plotted value was rendered by script from the frozen data files named in each caption; no number was taken from a generated image. The author reviewed and edited all content and takes full responsibility for the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

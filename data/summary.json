@@ -1,0 +1,1054 @@
+{
+  "sample_versions": 366,
+  "central_jar_ok_versions": 363,
+  "file_records_total": 5856,
+  "classification_counts": {
+    "IDENTICAL": 4306,
+    "CONTENT_DIFF": 59,
+    "NO_BASELINE": 27
+  },
+  "incomplete_downloads_excluded": 0,
+  "incomplete_rows": [],
+  "checksum_file_diff_declared_agree": 59,
+  "checksum_file_diff_declared_disagree": 0,
+  "primary_content_inconsistency": {
+    "k": 59,
+    "n": 4365,
+    "rate": 0.013516609392898053,
+    "wilson95": [
+      0.010493672924050694,
+      0.01739506142990667
+    ],
+    "rule_of_three_upper95": null
+  },
+  "confirmed_content_diff": 59,
+  "jar_content_inconsistency": {
+    "k": 0,
+    "n": 1089,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.0035151108608456063
+    ],
+    "rule_of_three_upper95": 0.0027548209366391185
+  },
+  "jar_confirmed_diff": 0,
+  "pom_content_inconsistency": {
+    "k": 0,
+    "n": 1098,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.003486398928205378
+    ],
+    "rule_of_three_upper95": 0.00273224043715847
+  },
+  "per_mirror": {
+    "google": {
+      "content_inconsistency": {
+        "k": 0,
+        "n": 1455,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0026332257408161405
+        ],
+        "rule_of_three_upper95": 0.002061855670103093
+      },
+      "classification_counts": {
+        "IDENTICAL": 1455,
+        "NO_BASELINE": 9
+      }
+    },
+    "aliyun": {
+      "content_inconsistency": {
+        "k": 36,
+        "n": 1455,
+        "rate": 0.024742268041237112,
+        "wilson95": [
+          0.017924892353036195,
+          0.034062565516069454
+        ],
+        "rule_of_three_upper95": null
+      },
+      "classification_counts": {
+        "IDENTICAL": 1419,
+        "CONTENT_DIFF": 36,
+        "NO_BASELINE": 9
+      }
+    },
+    "huawei": {
+      "content_inconsistency": {
+        "k": 23,
+        "n": 1455,
+        "rate": 0.015807560137457044,
+        "wilson95": [
+          0.010556256618454385,
+          0.02360883964876894
+        ],
+        "rule_of_three_upper95": null
+      },
+      "classification_counts": {
+        "IDENTICAL": 1432,
+        "CONTENT_DIFF": 23,
+        "NO_BASELINE": 9
+      }
+    }
+  },
+  "per_file_kind": {
+    "jar": {
+      "k": 0,
+      "n": 1089,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.0035151108608456063
+      ],
+      "rule_of_three_upper95": 0.0027548209366391185
+    },
+    "pom": {
+      "k": 0,
+      "n": 1098,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.003486398928205378
+      ],
+      "rule_of_three_upper95": 0.00273224043715847
+    },
+    "jar.sha1": {
+      "k": 29,
+      "n": 1089,
+      "rate": 0.02662993572084481,
+      "wilson95": [
+        0.018604552368466795,
+        0.037983215581516516
+      ],
+      "rule_of_three_upper95": null
+    },
+    "jar.md5": {
+      "k": 30,
+      "n": 1089,
+      "rate": 0.027548209366391185,
+      "wilson95": [
+        0.01936386142104595,
+        0.03905399815270073
+      ],
+      "rule_of_three_upper95": null
+    }
+  },
+  "checksum_file_diff": {
+    "k": 59,
+    "n": 2178,
+    "rate": 0.027089072543617997,
+    "wilson95": [
+      0.021059076101867098,
+      0.03478433011141856
+    ],
+    "rule_of_three_upper95": null
+  },
+  "checksum_mismatch": {
+    "k": 0,
+    "n": 2898,
+    "rate": 0.0,
+    "wilson95": [
+      1.0842021724855044e-19,
+      0.0013238003990669223
+    ],
+    "rule_of_three_upper95": 0.0010351966873706005
+  },
+  "checksum_mismatch_rows": [],
+  "header_diffs_among_identical": {
+    "etag_diff_content_same": 2851,
+    "last_modified_diff_content_same": 4306
+  },
+  "identical_comparisons": 4306,
+  "strata_year": {
+    "2015-2020": {
+      "k": 36,
+      "n": 1692,
+      "rate": 0.02127659574468085,
+      "wilson95": [
+        0.015407829223235102,
+        0.029314192687543462
+      ],
+      "rule_of_three_upper95": null
+    },
+    "<2015": {
+      "k": 21,
+      "n": 1032,
+      "rate": 0.020348837209302327,
+      "wilson95": [
+        0.01334738056156399,
+        0.03090790434545699
+      ],
+      "rule_of_three_upper95": null
+    },
+    ">=2021": {
+      "k": 2,
+      "n": 1641,
+      "rate": 0.001218769043266301,
+      "wilson95": [
+        0.00033429408023642445,
+        0.0044330096857017245
+      ],
+      "rule_of_three_upper95": null
+    }
+  },
+  "strata_size": {
+    "large": {
+      "k": 22,
+      "n": 1452,
+      "rate": 0.015151515151515152,
+      "wilson95": [
+        0.010026913478872673,
+        0.022834809608790006
+      ],
+      "rule_of_three_upper95": null
+    },
+    "medium": {
+      "k": 20,
+      "n": 1464,
+      "rate": 0.01366120218579235,
+      "wilson95": [
+        0.008860767541995346,
+        0.021007212147520597
+      ],
+      "rule_of_three_upper95": null
+    },
+    "small": {
+      "k": 17,
+      "n": 1449,
+      "rate": 0.011732229123533472,
+      "wilson95": [
+        0.007337838104347387,
+        0.018708678292861117
+      ],
+      "rule_of_three_upper95": null
+    }
+  },
+  "strata_popularity": {
+    "high": {
+      "k": 33,
+      "n": 2394,
+      "rate": 0.013784461152882205,
+      "wilson95": [
+        0.009832047138775318,
+        0.01929475714705944
+      ],
+      "rule_of_three_upper95": null
+    },
+    "mid": {
+      "k": 26,
+      "n": 1971,
+      "rate": 0.013191273465246067,
+      "wilson95": [
+        0.009017875419740647,
+        0.019258550837245546
+      ],
+      "rule_of_three_upper95": null
+    }
+  },
+  "strata_tertile": {
+    "0": {
+      "k": 39,
+      "n": 1455,
+      "rate": 0.026804123711340205,
+      "wilson95": [
+        0.019669103248290996,
+        0.036431207298172105
+      ],
+      "rule_of_three_upper95": null
+    },
+    "1": {
+      "k": 12,
+      "n": 1455,
+      "rate": 0.008247422680412371,
+      "wilson95": [
+        0.004724126841974219,
+        0.014360509608271756
+      ],
+      "rule_of_three_upper95": null
+    },
+    "2": {
+      "k": 8,
+      "n": 1455,
+      "rate": 0.005498281786941581,
+      "wilson95": [
+        0.0027886628997651364,
+        0.010812169980670897
+      ],
+      "rule_of_three_upper95": null
+    }
+  },
+  "year_stratum_version_counts": {
+    "<2015": 86,
+    "2015-2020": 141,
+    ">=2021": 139
+  },
+  "size_stratum_version_counts": {
+    "medium": 122,
+    "small": 123,
+    "large": 121
+  },
+  "metadata_lag": {
+    "google": {
+      "artifacts_compared": 122,
+      "artifacts_with_version_lag": 3,
+      "total_missing_versions": 3,
+      "max_missing_versions": 1,
+      "latest_diff_artifacts": 3,
+      "release_diff_artifacts": 3,
+      "metadata_missing_or_error": 0
+    },
+    "aliyun": {
+      "artifacts_compared": 122,
+      "artifacts_with_version_lag": 0,
+      "total_missing_versions": 0,
+      "max_missing_versions": 0,
+      "latest_diff_artifacts": 101,
+      "release_diff_artifacts": 2,
+      "metadata_missing_or_error": 0
+    },
+    "huawei": {
+      "artifacts_compared": 122,
+      "artifacts_with_version_lag": 2,
+      "total_missing_versions": 2,
+      "max_missing_versions": 1,
+      "latest_diff_artifacts": 21,
+      "release_diff_artifacts": 6,
+      "metadata_missing_or_error": 0
+    }
+  },
+  "content_diff_rows": [
+    {
+      "groupId": "ch.qos.logback",
+      "artifactId": "logback-classic",
+      "version": "0.2.5",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "32",
+      "sha256": "b6ca533dd6c617816b8490bb53870100c02ce207fe499b96c6c193bccddd4800",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/ch/qos/logback/logback-classic/0.2.5/logback-classic-0.2.5.jar.md5"
+    },
+    {
+      "groupId": "ch.qos.logback",
+      "artifactId": "logback-classic",
+      "version": "0.2.5",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "b6ca533dd6c617816b8490bb53870100c02ce207fe499b96c6c193bccddd4800",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/ch/qos/logback/logback-classic/0.2.5/logback-classic-0.2.5.jar.md5"
+    },
+    {
+      "groupId": "ch.qos.logback",
+      "artifactId": "logback-classic",
+      "version": "0.2.5",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "40",
+      "sha256": "928f568a1bb9fd04309840324ed838326f0fd4a579a2cecd0c6688a1fd8074f2",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/ch/qos/logback/logback-classic/0.2.5/logback-classic-0.2.5.jar.sha1"
+    },
+    {
+      "groupId": "ch.qos.logback",
+      "artifactId": "logback-classic",
+      "version": "0.2.5",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "928f568a1bb9fd04309840324ed838326f0fd4a579a2cecd0c6688a1fd8074f2",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/ch/qos/logback/logback-classic/0.2.5/logback-classic-0.2.5.jar.sha1"
+    },
+    {
+      "groupId": "com.amazonaws",
+      "artifactId": "aws-java-sdk-s3",
+      "version": "1.11.407",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "3babc3f816e32aeed2e66dd1315287b02299396d1e13f9fffb1883e5dde38aeb",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/com/amazonaws/aws-java-sdk-s3/1.11.407/aws-java-sdk-s3-1.11.407.jar.md5"
+    },
+    {
+      "groupId": "com.amazonaws",
+      "artifactId": "aws-java-sdk-s3",
+      "version": "1.11.407",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "c3461296278dc7efd2c10aec7c1ee5f1183fbd3201601a705ed7f7e3f45835e5",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/com/amazonaws/aws-java-sdk-s3/1.11.407/aws-java-sdk-s3-1.11.407.jar.sha1"
+    },
+    {
+      "groupId": "com.fasterxml.jackson.dataformat",
+      "artifactId": "jackson-dataformat-xml",
+      "version": "2.7.0",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "0e72a44762c48b7fe833618c7f3846ec7884d4907dfa667dcf60c8373123414b",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.7.0/jackson-dataformat-xml-2.7.0.jar.md5"
+    },
+    {
+      "groupId": "com.fasterxml.jackson.dataformat",
+      "artifactId": "jackson-dataformat-xml",
+      "version": "2.7.0",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "508d5f6427d69a055c7d08b06549d1bb621706caef22394843b2c573191286c1",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.7.0/jackson-dataformat-xml-2.7.0.jar.sha1"
+    },
+    {
+      "groupId": "com.google.inject",
+      "artifactId": "guice",
+      "version": "2.0",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "58adb2fddfc37987ba62d0c38451d7b2546b2694ff2330f98d982eaa8108a180",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/com/google/inject/guice/2.0/guice-2.0.jar.md5"
+    },
+    {
+      "groupId": "com.google.inject",
+      "artifactId": "guice",
+      "version": "2.0",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "662453d0ad91e3869b998cb6db8df51a02a31b9623dd07baeec1a5064733dd87",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/com/google/inject/guice/2.0/guice-2.0.jar.sha1"
+    },
+    {
+      "groupId": "com.google.j2objc",
+      "artifactId": "j2objc-annotations",
+      "version": "0.1",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "c8c9e0e1109a4fe1d19277401d5bec023e22b8ecb186e3624fa906730f5b4cbf",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/com/google/j2objc/j2objc-annotations/0.1/j2objc-annotations-0.1.jar.md5"
+    },
+    {
+      "groupId": "com.google.j2objc",
+      "artifactId": "j2objc-annotations",
+      "version": "0.1",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "c05432c1043cdfae8e9b8ffbbb9ee3803a984127012097aa76ede720621ef881",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/com/google/j2objc/j2objc-annotations/0.1/j2objc-annotations-0.1.jar.sha1"
+    },
+    {
+      "groupId": "commons-io",
+      "artifactId": "commons-io",
+      "version": "1.3",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "5af093e085f09cf9a60dcdea5d8838f6b9b2c11e5063cf3d5dac6e6304bd04eb",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/commons-io/commons-io/1.3/commons-io-1.3.jar.md5"
+    },
+    {
+      "groupId": "io.netty",
+      "artifactId": "netty-transport",
+      "version": "4.0.26.Final",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "a1a8fa8592d35216fd1c4e2007b415ea8e23c077d7c3b67b90c240c2c88a103f",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/io/netty/netty-transport/4.0.26.Final/netty-transport-4.0.26.Final.jar.md5"
+    },
+    {
+      "groupId": "io.netty",
+      "artifactId": "netty-transport",
+      "version": "4.0.26.Final",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "22b8a63478b38a22344d427ba92fd4873d1e3a36ebbb7e64109de3cbfd2fc15b",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/io/netty/netty-transport/4.0.26.Final/netty-transport-4.0.26.Final.jar.sha1"
+    },
+    {
+      "groupId": "io.reactivex.rxjava2",
+      "artifactId": "rxjava",
+      "version": "2.0.2",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "39ef01ebff22346a156f90e7f086da13fe86318b1762a26b2664ed927c8daf99",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/io/reactivex/rxjava2/rxjava/2.0.2/rxjava-2.0.2.jar.md5"
+    },
+    {
+      "groupId": "io.reactivex.rxjava2",
+      "artifactId": "rxjava",
+      "version": "2.0.2",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "8f6dba4bf42d9c4a80b97f7bb7f393e1b35e15a71799bd8766a7a11046fb6fe7",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/io/reactivex/rxjava2/rxjava/2.0.2/rxjava-2.0.2.jar.sha1"
+    },
+    {
+      "groupId": "io.reactivex.rxjava2",
+      "artifactId": "rxjava",
+      "version": "2.2.5",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "6abd23b8f69ae11894ea224d373e2e20b3603d311ecf5780e79b8ff04a7a31f2",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/io/reactivex/rxjava2/rxjava/2.2.5/rxjava-2.2.5.jar.md5"
+    },
+    {
+      "groupId": "io.reactivex.rxjava2",
+      "artifactId": "rxjava",
+      "version": "2.2.5",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "4d6deb39e9f9210cd07bb4b68731c669b90fe63aa078e5fc8231c68608a1d0a5",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/io/reactivex/rxjava2/rxjava/2.2.5/rxjava-2.2.5.jar.sha1"
+    },
+    {
+      "groupId": "joda-time",
+      "artifactId": "joda-time",
+      "version": "1.5.2",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "90497c3d2000f3da17d8eb5836fa9c406658cc09449b6cf4bbc6d38133a581b9",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/joda-time/joda-time/1.5.2/joda-time-1.5.2.jar.md5"
+    },
+    {
+      "groupId": "joda-time",
+      "artifactId": "joda-time",
+      "version": "1.5.2",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "0370f1b783ba4afd95474638506fdcf8feb061dfff654d45fccbaa4e1c59d72a",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/joda-time/joda-time/1.5.2/joda-time-1.5.2.jar.md5"
+    },
+    {
+      "groupId": "joda-time",
+      "artifactId": "joda-time",
+      "version": "1.5.2",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "674f109541ad66f0c5c9da397ac699be19733f173ec61d789684fe828ab0819c",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/joda-time/joda-time/1.5.2/joda-time-1.5.2.jar.sha1"
+    },
+    {
+      "groupId": "joda-time",
+      "artifactId": "joda-time",
+      "version": "1.5.2",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "5b7c8ba3ae9e2034cf9bf06ee4d3299cfaa2636744afaa2adf23dc8670c70aa8",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/joda-time/joda-time/1.5.2/joda-time-1.5.2.jar.sha1"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "3.1.13",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "1cbf4f4539d88d245ca0d2fe0624adcd046d7f24235662c8d06b168d5d0e20a0",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/mysql/mysql-connector-java/3.1.13/mysql-connector-java-3.1.13.jar.md5"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "3.1.13",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "be3a067d8e62664c3cd3e33fa95901df5e46326237dc3d7f0a4b6537d352ccbf",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/mysql/mysql-connector-java/3.1.13/mysql-connector-java-3.1.13.jar.md5"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "3.1.13",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "afac8702f02da16195d507ba4dc8fd2e492e31d7414e06a276d075bc66027578",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/mysql/mysql-connector-java/3.1.13/mysql-connector-java-3.1.13.jar.sha1"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "3.1.13",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "9a23a9359e8a715833b7cc84d11431c9f33de3f7a7b4a65ba9d946c9caf6aa0d",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/mysql/mysql-connector-java/3.1.13/mysql-connector-java-3.1.13.jar.sha1"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "5.1.22",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "271c8dcbd820b76a44af66b0e1645f8b51870ad348454fdfd2d06baae947ac26",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/mysql/mysql-connector-java/5.1.22/mysql-connector-java-5.1.22.jar.md5"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "5.1.22",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "f71094f96b3796b627fdb178b73a24572dd062d696b971ed79d877cc881445c5",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/mysql/mysql-connector-java/5.1.22/mysql-connector-java-5.1.22.jar.sha1"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "8.0.12",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "32",
+      "sha256": "5a7655623f764fdc317831d7b640fa1597010fb81c65353d96b92d5d0b4400d6",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/mysql/mysql-connector-java/8.0.12/mysql-connector-java-8.0.12.jar.md5"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "8.0.12",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "5a7655623f764fdc317831d7b640fa1597010fb81c65353d96b92d5d0b4400d6",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/mysql/mysql-connector-java/8.0.12/mysql-connector-java-8.0.12.jar.md5"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "8.0.12",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "40",
+      "sha256": "499b0972c30e1cbec02ab920e853a0f47237370b21b4cd7afeafca43c04b0b10",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/mysql/mysql-connector-java/8.0.12/mysql-connector-java-8.0.12.jar.sha1"
+    },
+    {
+      "groupId": "mysql",
+      "artifactId": "mysql-connector-java",
+      "version": "8.0.12",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "499b0972c30e1cbec02ab920e853a0f47237370b21b4cd7afeafca43c04b0b10",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/mysql/mysql-connector-java/8.0.12/mysql-connector-java-8.0.12.jar.sha1"
+    },
+    {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-math3",
+      "version": "3.1",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "db6fb128908b148c5da4cdd1f6b360ea6785855d83e5c6811661793770b3ad0b",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/apache/commons/commons-math3/3.1/commons-math3-3.1.jar.md5"
+    },
+    {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-math3",
+      "version": "3.1",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "584503aae6155ab9b553070201999247307adcbcce685d26d2161428154d2b9a",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/apache/commons/commons-math3/3.1/commons-math3-3.1.jar.sha1"
+    },
+    {
+      "groupId": "org.apache.poi",
+      "artifactId": "poi",
+      "version": "3.16",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "3fef4addbf74cebf29115c5d8588f90b0657cdf3b42713feb7fab5cb53661956",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/apache/poi/poi/3.16/poi-3.16.jar.md5"
+    },
+    {
+      "groupId": "org.apache.poi",
+      "artifactId": "poi",
+      "version": "3.16",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "d71414511692407235a55f93329fb994c81eb4e86040887c3ad303acb3dbde24",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/apache/poi/poi/3.16/poi-3.16.jar.sha1"
+    },
+    {
+      "groupId": "org.apache.poi",
+      "artifactId": "poi-ooxml",
+      "version": "4.1.1",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "52a451096b448ae3cd0e44a9422289263a7a20f2e7487a09b03cffedab315cac",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/apache/poi/poi-ooxml/4.1.1/poi-ooxml-4.1.1.jar.md5"
+    },
+    {
+      "groupId": "org.apache.poi",
+      "artifactId": "poi-ooxml",
+      "version": "4.1.1",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "03badcadf94894adc48d4093a62ba352335944d13aa24f791ae6f6c857f23b62",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/apache/poi/poi-ooxml/4.1.1/poi-ooxml-4.1.1.jar.sha1"
+    },
+    {
+      "groupId": "org.apache.zookeeper",
+      "artifactId": "zookeeper",
+      "version": "3.3.4",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "c36905e5367e36f0faaee66fc35387c8790a16e7ea08d0bd40857bd04a787695",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/apache/zookeeper/zookeeper/3.3.4/zookeeper-3.3.4.jar.md5"
+    },
+    {
+      "groupId": "org.apache.zookeeper",
+      "artifactId": "zookeeper",
+      "version": "3.3.4",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "623d51ec21f859e5c472764e26141f21584cadffe035c526b318a2b35c428c20",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/apache/zookeeper/zookeeper/3.3.4/zookeeper-3.3.4.jar.sha1"
+    },
+    {
+      "groupId": "org.assertj",
+      "artifactId": "assertj-core",
+      "version": "1.3.0",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "8807c00d089c0bf6bdef0ce3a0c52aed60e4113b23c7aef1c1495c1913ca38eb",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/assertj/assertj-core/1.3.0/assertj-core-1.3.0.jar.md5"
+    },
+    {
+      "groupId": "org.assertj",
+      "artifactId": "assertj-core",
+      "version": "1.3.0",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "f3b2c65243d8cba39740159e51808d54f9c8cfe34beb53f24d6b1fe469e59a4e",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/assertj/assertj-core/1.3.0/assertj-core-1.3.0.jar.sha1"
+    },
+    {
+      "groupId": "org.assertj",
+      "artifactId": "assertj-core",
+      "version": "3.5.0",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "4f4e591aeea656de04cc2be992eec9d40e1d2e19d5a266b5265f6a179bb703f6",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/assertj/assertj-core/3.5.0/assertj-core-3.5.0.jar.md5"
+    },
+    {
+      "groupId": "org.assertj",
+      "artifactId": "assertj-core",
+      "version": "3.5.0",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "901c1a14a507dd81d3d92d00a981d5613cb09c3fa3c0df79fd48dc77582c70ae",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/assertj/assertj-core/3.5.0/assertj-core-3.5.0.jar.sha1"
+    },
+    {
+      "groupId": "org.bouncycastle",
+      "artifactId": "bcprov-jdk18on",
+      "version": "1.83",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "1067409305cfe89c74ef0bcd6f63c699e24a9c665058dae3c666c15840356cda",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/bouncycastle/bcprov-jdk18on/1.83/bcprov-jdk18on-1.83.jar.md5"
+    },
+    {
+      "groupId": "org.bouncycastle",
+      "artifactId": "bcprov-jdk18on",
+      "version": "1.83",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "93c86b32f9ec2e2bb5516160ebc11f3cae9b435c3fb5ecfe28749a95bec04f52",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/bouncycastle/bcprov-jdk18on/1.83/bcprov-jdk18on-1.83.jar.sha1"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-servlet",
+      "version": "8.1.18.v20150929",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "57690a5936f6a677cc025b673206e83abcc259d512825d7040cb8d954ba12365",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/eclipse/jetty/jetty-servlet/8.1.18.v20150929/jetty-servlet-8.1.18.v20150929.jar.md5"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-servlet",
+      "version": "8.1.18.v20150929",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "869ae6d3cf7049758f2ef608ade9670d06453835d3d3f442e3feabf2f7e239d0",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/eclipse/jetty/jetty-servlet/8.1.18.v20150929/jetty-servlet-8.1.18.v20150929.jar.sha1"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-servlet",
+      "version": "9.3.13.M0",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "70172cf72a9be0a203722f2759fbb0dabd6d20d95a068e1b0d3049624f452e9c",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/eclipse/jetty/jetty-servlet/9.3.13.M0/jetty-servlet-9.3.13.M0.jar.md5"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-servlet",
+      "version": "9.3.13.M0",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "24aac1512eadfb8e3ca7bfc09f8f301f83f34203bee372997167e1d0418aed76",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/eclipse/jetty/jetty-servlet/9.3.13.M0/jetty-servlet-9.3.13.M0.jar.sha1"
+    },
+    {
+      "groupId": "org.ehcache",
+      "artifactId": "ehcache",
+      "version": "3.2.1",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "04b1669a170855f99036937fe97553c42239f628d77aff0f037d01b3426b6004",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/ehcache/ehcache/3.2.1/ehcache-3.2.1.jar.md5"
+    },
+    {
+      "groupId": "org.ehcache",
+      "artifactId": "ehcache",
+      "version": "3.2.1",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "37b1c8d6c2ceffc5e095df81e661611bffa60bddc3dd40772ca6c5f6269911c0",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/ehcache/ehcache/3.2.1/ehcache-3.2.1.jar.sha1"
+    },
+    {
+      "groupId": "org.hamcrest",
+      "artifactId": "hamcrest",
+      "version": "2.1",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "5af9e1fdb88193f0925cded4370c925a80a9dafeb08cd27350ca154cb4bcca78",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar.md5"
+    },
+    {
+      "groupId": "org.hamcrest",
+      "artifactId": "hamcrest",
+      "version": "2.1",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "22aa1dfd02bff3e955085868c1e2400116ee6544c8c05ed73520d526edefb36f",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar.sha1"
+    },
+    {
+      "groupId": "org.springframework",
+      "artifactId": "spring-jdbc",
+      "version": "1.2.9",
+      "file_kind": "jar.md5",
+      "source": "huawei",
+      "bytes": "32",
+      "sha256": "9a7fb05b7d71fcc491f99cce0d866330a561d795f24cf420f8c0964ed2e4fc31",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/springframework/spring-jdbc/1.2.9/spring-jdbc-1.2.9.jar.md5"
+    },
+    {
+      "groupId": "org.springframework",
+      "artifactId": "spring-jdbc",
+      "version": "1.2.9",
+      "file_kind": "jar.sha1",
+      "source": "huawei",
+      "bytes": "40",
+      "sha256": "8c23e650be520bc822c95edb4b859d159ee5962ce80bc3974243bf6cd46b20cf",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://repo.huaweicloud.com/repository/maven/org/springframework/spring-jdbc/1.2.9/spring-jdbc-1.2.9.jar.sha1"
+    },
+    {
+      "groupId": "org.thymeleaf",
+      "artifactId": "thymeleaf",
+      "version": "2.0.13",
+      "file_kind": "jar.md5",
+      "source": "aliyun",
+      "bytes": "34",
+      "sha256": "5c79dcd6f6dea7684e9a644b772052c066848e90479fc7399a672f0bf08b4b24",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/thymeleaf/thymeleaf/2.0.13/thymeleaf-2.0.13.jar.md5"
+    },
+    {
+      "groupId": "org.thymeleaf",
+      "artifactId": "thymeleaf",
+      "version": "2.0.13",
+      "file_kind": "jar.sha1",
+      "source": "aliyun",
+      "bytes": "42",
+      "sha256": "204a84ab57f8567df7c1d345654a67812cb706fdbe66fec99c8b4ee6e3704694",
+      "recheck_classification": "CONFIRMED_DIFF",
+      "size_diff": "1",
+      "url": "https://maven.aliyun.com/repository/public/org/thymeleaf/thymeleaf/2.0.13/thymeleaf-2.0.13.jar.sha1"
+    }
+  ],
+  "missing_404_rows": [],
+  "baseline_fail_versions": [
+    {
+      "groupId": "org.testng",
+      "artifactId": "testng",
+      "version": "5.9",
+      "jar_status": "404"
+    },
+    {
+      "groupId": "org.hibernate",
+      "artifactId": "hibernate-core",
+      "version": "6.2.23.Final",
+      "jar_status": "404"
+    },
+    {
+      "groupId": "org.hibernate",
+      "artifactId": "hibernate-core",
+      "version": "7.4.12.Final",
+      "jar_status": "404"
+    }
+  ]
+}
